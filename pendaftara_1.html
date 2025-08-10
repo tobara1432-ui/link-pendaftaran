@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Pendaftaran</h2>
+    <form id="formPendaftaran">
+        <input type="text" id="nama" placeholder="Nama Lengkap" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="tel" id="telepon" placeholder="Nomor Telepon" required>
+        <button type="submit">Daftar</button>
+    </form>
+    <div id="pesan" class="success"></div>
+</div>
+
+<script>
+    document.getElementById("formPendaftaran").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let nama = document.getElementById("nama").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let telepon = document.getElementById("telepon").value;
+
+        if (nama && email && password && telepon) {
+            document.getElementById("pesan").innerText = "Pendaftaran berhasil! Selamat datang, " + nama;
+            document.getElementById("formPendaftaran").reset();
+        } else {
+            alert("Harap isi semua data!");
+        }
+    });
+</script>
+
+</body>
+</html>
+
+
+    
+
